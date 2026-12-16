@@ -188,6 +188,7 @@ function shell() {
     <button class="icon" id="menu" aria-label="${t('cdMenu')}">${svg(ic.menu)}</button>
     <button class="modebtn" id="modebtn" aria-label="${t('cdMode')}">Elric AI · <b>${t(modeKey[mode])}</b>${svg(ic.down)}</button>
     <button class="lang" id="lang">${getLang() === 'en' ? 'हिं' : 'EN'}</button>
+    <a class="agentbtn" id="agent-tab" href="https://agent.elricai.sbs/" target="_top" rel="noopener" aria-label="Open Elric Agent (Gmail, Calendar, web tasks)">Agent</a>
     <button class="icon" id="newc" aria-label="${t('cdNewChat')}">${svg(ic.newc)}</button>
   </header>
   <div class="pill ${O.isOn() ? 'online' : ''}"><i></i>${!O.isOn() ? t('privacyOnDevice') : mode === 'shopping' ? t('privacyOnline') : device && !device.ok ? t('pillOnlineOnly') : t('pillOnline')}</div>
@@ -1369,7 +1370,7 @@ function modeSheet() {
   document.querySelectorAll<HTMLButtonElement>('[data-m]').forEach((b) => (b.onclick = () => { mode = b.dataset.m as Mode; shell(); }));
 }
 
-const APP_VERSION = '0.4.43';
+const APP_VERSION = '0.4.44';
 diag.version = APP_VERSION;
 const LEGAL_LINKS = () => `<p class="lic legal"><a href="privacy.html" target="_blank" rel="noopener">${t('linkPrivacy')}</a> · <a href="terms.html" target="_blank" rel="noopener">${t('linkTerms')}</a></p>`;
 const LICENSES = [
@@ -1437,6 +1438,7 @@ function openDrawer() {
     <div class="dw-q" hidden><input id="d-q" type="search" placeholder="${t('searchChats')}" autocomplete="off"></div>
     <div class="dw-sc">
       <div class="dw-seg" role="radiogroup" aria-label="${t('modeTitle')}">${(['study', 'shopping', 'general'] as Mode[]).map((m) => `<button role="radio" aria-checked="${m === mode}" class="${m === mode ? 'on' : ''}" data-dm="${m}">${t(modeKey[m])}</button>`).join('')}</div>
+      <a class="dw-agent" href="https://agent.elricai.sbs/" target="_top" rel="noopener">✦ Elric Agent <small>Gmail · Calendar · web tasks</small></a>
       <div class="dw-sh"><span>${t('recents')}</span><button class="dw-all" id="d-all"></button></div>
       <div class="dw-rc" id="d-rc"></div>
     </div>

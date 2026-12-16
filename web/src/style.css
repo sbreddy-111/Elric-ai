@@ -478,3 +478,9 @@ html.skyon .composer{border:1.5px solid rgba(232,190,100,.7);box-shadow:0 0 22px
 html.listening main{filter:blur(6px);opacity:.3;transition:filter .25s,opacity .25s}
 main{transition:filter .25s,opacity .25s}
 .skcard .tnm{display:block}
+
+.agentbtn{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.agentbtn:active{opacity:.7}
+.dw-agent{display:flex;flex-direction:column;gap:2px;margin:10px 0 4px;padding:11px 14px;border-radius:14px;border:1px solid var(--gold);color:var(--gold);font-weight:600;text-decoration:none}
+.dw-agent small{color:inherit;opacity:.7;font-weight:400;font-size:12px}
+html.skyon .agentbtn{background:rgba(10,10,16,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f3d58e;border-color:#f3d58e}
